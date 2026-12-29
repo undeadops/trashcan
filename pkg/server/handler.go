@@ -22,7 +22,7 @@ func (s *Server) s3(w http.ResponseWriter, r *http.Request) {
 	}
 	var items = make(map[string]int64)
 	for _, object := range output.Contents {
-		items[aws.ToString(object.Key)] = object.Size
+		items[aws.ToString(object.Key)] = aws.ToInt64(object.Size)
 	}
 	respondWithJSON(w, http.StatusOK, items)
 }
