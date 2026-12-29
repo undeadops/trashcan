@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:latest
-FROM golang:1.20-alpine as build-base
+FROM golang:1.27-alpine as build-base
 
 WORKDIR /app
 
